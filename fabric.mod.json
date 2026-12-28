@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "armorglance",
+  "version": "1.0.0",
+  "name": "ArmorGlance",
+  "description": "Armor durability HUD with color-coded warnings.",
+  "authors": [
+    "worldw1"
+  ],
+  "environment": "client",
+  "license": "All Rights Reserved",
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "entrypoints": {
+    "client": [
+      "dev.worldw1.armorglance.ArmorGlance"
+    ]
+  }
+}
