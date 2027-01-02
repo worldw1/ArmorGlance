@@ -10,7 +10,8 @@ public final class ArmorGlance implements ClientModInitializer {
     private static final EquipmentSlot[] SLOTS = { EquipmentSlot.HEAD, EquipmentSlot.CHEST,
             EquipmentSlot.LEGS, EquipmentSlot.FEET };
     public void onInitializeClient() {
-        var config = new Config("critical","10","warning","30");
+        var config = new Config("critical","10","warning","30","exact","0");
+        boolean exact = config.number("exact",0,0,1)==1;
         int critical = config.number("critical",10,0,100);
         int warning = Math.max(critical,config.number("warning",30,0,100));
         HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("armorglance","armor"), (gui,time) -> {
@@ -26,7 +27,7 @@ public final class ArmorGlance implements ClientModInitializer {
                     boolean wear = stack.isDamageableItem();
                     int percent = wear ? Durability.percent(remaining,stack.getMaxDamage()) : 100;
                     int tint = Durability.color(percent,critical,warning);
-                    gui.drawString(client.font,wear ? percent+"%" : "—",x+23,y+4,tint,true);
+                    gui.drawString(client.font,wear ? (exact ? Integer.toString(remaining) : percent+"%") : "—",x+23,y+4,tint,true);
                     if (wear) {
                         gui.fill(x+23,y+14,x+62,y+16,0xff384250);
                         gui.fill(x+23,y+14,x+23+39*percent/100,y+16,tint);
