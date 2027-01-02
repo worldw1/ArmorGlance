@@ -10,6 +10,9 @@ public final class ArmorGlance implements ClientModInitializer {
     private static final EquipmentSlot[] SLOTS = { EquipmentSlot.HEAD, EquipmentSlot.CHEST,
             EquipmentSlot.LEGS, EquipmentSlot.FEET };
     public void onInitializeClient() {
+        var config = new Config("critical","10","warning","30");
+        int critical = config.number("critical",10,0,100);
+        int warning = Math.max(critical,config.number("warning",30,0,100));
         HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("armorglance","armor"), (gui,time) -> {
             var client = Minecraft.getInstance();
             if (client.player == null || client.options.hideGui || client.player.isSpectator()) return;
@@ -21,8 +24,8 @@ public final class ArmorGlance implements ClientModInitializer {
                     gui.renderItem(stack,x+2,y+1);
                     int remaining = stack.getMaxDamage()-stack.getDamageValue();
                     boolean wear = stack.isDamageableItem();
-                    int percent = wear ? Math.clamp(100L*remaining/stack.getMaxDamage(),0,100) : 100;
-                    int tint = percent <= 10 ? 0xffff6868 : percent <= 30 ? 0xffffc05a : 0xff70e8bf;
+                    int percent = wear ? Durability.percent(remaining,stack.getMaxDamage()) : 100;
+                    int tint = Durability.color(percent,critical,warning);
                     gui.drawString(client.font,wear ? percent+"%" : "—",x+23,y+4,tint,true);
                     if (wear) {
                         gui.fill(x+23,y+14,x+62,y+16,0xff384250);
