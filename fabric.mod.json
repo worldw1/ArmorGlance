@@ -19,5 +19,10 @@
     "client": [
       "dev.worldw1.armorglance.ArmorGlance"
     ]
+  },
+  "icon": "icon.png",
+  "contact": {
+    "sources": "https://github.com/worldw1/ArmorGlance",
+    "issues": "https://github.com/worldw1/ArmorGlance/issues"
   }
 }
