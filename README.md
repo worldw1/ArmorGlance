@@ -4,7 +4,7 @@ Originally developed privately, this project is now public.
 
 Armor durability HUD with color-coded warnings.
 
-[Download ArmorGlance 1.0.0](https://github.com/worldw1/ArmorGlance/raw/main/ArmorGlance-1.0.0.jar) · Minecraft Java 1.21.11 · Fabric · Java 21
+[Download ArmorGlance 1.1.0](https://github.com/worldw1/ArmorGlance/raw/main/ArmorGlance-1.1.0.jar) · Minecraft Java 1.21.11 · Fabric · Java 21
 
 ## New options
 
@@ -22,7 +22,7 @@ Equipped armor appears on the right. Amber means 30% or less, red means 10% or l
 
 ## Build
 
-Open this folder as a Gradle project with JDK 21 and Gradle 9.2.1. Run `gradle clean build` and use `build/libs/ArmorGlance-1.0.0.jar`. The root contains the Java sources and Fabric metadata. The prebuilt JAR is excluded from the source set.
+Open this folder as a Gradle project with JDK 21 and Gradle 9.2.1. Run `gradle clean build` and use `build/libs/ArmorGlance-1.1.0.jar`. The root contains the Java sources and Fabric metadata. The prebuilt JAR is excluded from the source set.
 
 Built with Fabric Loom. In-game verification is pending. Report issues with your loader version and mod list, removing personal details from logs.
 

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "armorglance",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": "ArmorGlance",
   "description": "Armor durability HUD with color-coded warnings.",
   "authors": [
