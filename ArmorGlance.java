@@ -16,7 +16,7 @@ public final class ArmorGlance implements ClientModInitializer {
         int warning = Math.max(critical,config.number("warning",30,0,100));
         HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("armorglance","armor"), (gui,time) -> {
             var client = Minecraft.getInstance();
-            if (client.player == null || client.options.hideGui || client.player.isSpectator()) return;
+            if (client.player == null || client.screen != null || client.options.hideGui || client.player.isSpectator()) return;
             int x = gui.guiWidth()-72, y = gui.guiHeight()/2-40;
             for (var slot : SLOTS) {
                 var stack = client.player.getItemBySlot(slot);
@@ -32,8 +32,8 @@ public final class ArmorGlance implements ClientModInitializer {
                         gui.fill(x+23,y+14,x+62,y+16,0xff384250);
                         gui.fill(x+23,y+14,x+23+39*percent/100,y+16,tint);
                     }
+                    y+=21;
                 }
-                y+=21;
             }
         });
     }
